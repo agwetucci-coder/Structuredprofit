@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Structured. — AI Systems for Leverage &amp; Income</title>
+<meta name="description" content="Five practical PDF guides that show you how to design, automate, and monetize AI-powered systems. Business automation, prompt engineering, AI agents, and more. Instant delivery via Dodo Payments.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:    #F7F5F0;
+  --ink:   #0D0B08;
+  --ink2:  #3D3A35;
+  --ink3:  #7A7570;
+  --a:     #B85C2A;
+  --a2:    #D4794A;
+  --rule:  #E0DDD7;
+  --card:  #FFFFFF;
+  --card2: #F0EDE8;
+  --serif: "Cormorant Garamond", Georgia, serif;
+  --sans:  "DM Sans", system-ui, sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden;}
+.wrap{max-width:860px;margin:0 auto;padding:0 28px;}
+hr.rule{border:none;height:1px;background:var(--rule);margin:0;}
+
+/* ANIM */
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.anim{opacity:0;}.anim.show{animation:fadeUp .55s cubic-bezier(.22,1,.36,1) forwards;}
+.anim[data-d="1"]{animation-delay:.08s}.anim[data-d="2"]{animation-delay:.16s}
+.anim[data-d="3"]{animation-delay:.24s}.anim[data-d="4"]{animation-delay:.34s}
+
+/* NAV */
+nav{position:sticky;top:0;z-index:200;background:rgba(247,245,240,.95);backdrop-filter:blur(10px);border-bottom:1px solid var(--rule);padding:0 28px;}
+.nav-inner{max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;height:60px;}
+.nav-logo{font-family:var(--serif);font-size:19px;font-weight:700;color:var(--ink);text-decoration:none;letter-spacing:-.02em;}
+.nav-tagline{font-size:11px;color:var(--ink3);font-weight:400;margin-left:10px;padding-left:10px;border-left:1px solid var(--rule);}
+.nav-links{display:flex;align-items:center;gap:4px;}
+.nav-link{font-family:var(--sans);font-size:13px;font-weight:500;color:var(--ink3);text-decoration:none;padding:6px 14px;border-radius:3px;transition:all .2s;}
+.nav-link:hover{color:var(--ink);background:var(--card2);}
+.nav-link--active{color:var(--ink);font-weight:600;background:var(--card2);}
+
+/* BTN */
+.btn{display:inline-flex;align-items:center;gap:8px;font-family:var(--sans);font-size:13px;font-weight:600;letter-spacing:.04em;text-decoration:none;padding:13px 28px;border-radius:3px;cursor:pointer;transition:all .2s;border:none;}
+.btn-primary{background:var(--a);color:#fff;}
+.btn-primary:hover{background:#9A4B22;transform:translateY(-1px);box-shadow:0 6px 20px rgba(184,92,42,.28);}
+.btn-ghost{background:transparent;color:var(--ink2);border:1.5px solid var(--rule);}
+.btn-ghost:hover{border-color:var(--ink2);}
+
+/* LABEL */
+.label{font-family:var(--sans);font-size:10.5px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--ink3);}
+
+/* SECTIONS */
+section{padding:84px 0;}
+.sec-h{margin-bottom:48px;text-align:center;}
+.sec-h h2{font-family:var(--serif);font-size:clamp(26px,4vw,42px);font-weight:600;letter-spacing:-.02em;line-height:1.2;margin-top:12px;color:var(--ink);}
+.sec-h p{color:var(--ink2);font-size:15.5px;max-width:510px;margin:13px auto 0;font-weight:300;}
+
+/* ── HERO ── */
+.hero{padding:96px 0 80px;text-align:center;position:relative;}
+.hero::before{content:'';position:absolute;top:0;left:50%;transform:translateX(-50%);width:1px;height:52px;background:linear-gradient(to bottom,transparent,var(--rule));}
+.eyebrow{display:flex;align-items:center;justify-content:center;gap:14px;margin-bottom:20px;}
+.eyebrow::before,.eyebrow::after{content:'';width:36px;height:1px;background:var(--rule);}
+h1{font-family:var(--serif);font-size:clamp(36px,6vw,64px);font-weight:600;line-height:1.1;letter-spacing:-.02em;color:var(--ink);max-width:740px;margin:0 auto 22px;}
+h1 em{font-style:italic;color:var(--a);}
+.hero-sub{font-size:17px;color:var(--ink2);max-width:530px;margin:0 auto 40px;line-height:1.7;font-weight:300;}
+.hero-acts{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;}
+.hero-proof{margin-top:40px;display:flex;align-items:center;justify-content:center;gap:26px;flex-wrap:wrap;}
+.proof-item{display:flex;align-items:center;gap:7px;font-size:12px;color:var(--ink3);}
+.proof-item span{color:var(--a);font-size:14px;}
+
+/* ── WHAT THIS IS ── */
+.what-cols{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:44px;align-items:start;}
+.what-text p{font-size:14.5px;color:var(--ink2);line-height:1.8;font-weight:300;margin-bottom:16px;}
+.what-text p strong{color:var(--ink);font-weight:600;}
+.what-pills{display:flex;flex-direction:column;gap:10px;}
+.wpill{display:flex;align-items:flex-start;gap:12px;padding:14px 16px;background:var(--card);border:1px solid var(--rule);border-radius:4px;transition:border-color .2s;}
+.wpill:hover{border-color:var(--a);}
+.wpill-icon{font-size:17px;flex-shrink:0;margin-top:2px;}
+.wpill strong{display:block;font-size:12.5px;font-weight:600;color:var(--ink);margin-bottom:2px;}
+.wpill span{font-size:12px;color:var(--ink3);font-weight:300;line-height:1.5;}
+.what-bar{margin-top:28px;padding:22px 30px;background:var(--ink);border-radius:4px;}
+.what-bar p{font-family:var(--serif);font-size:19px;font-style:italic;color:#fff;line-height:1.6;}
+.what-bar em{font-style:normal;color:var(--a2);}
+
+/* ── 5 LAYERS (dark section) ── */
+.system-sec{background:var(--ink);}
+.system-sec .sec-h h2{color:#fff;}
+.system-sec .sec-h p{color:rgba(255,255,255,.48);}
+.system-sec .label{color:rgba(255,255,255,.28);}
+.layers{display:flex;flex-direction:column;gap:1px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.06);border-radius:4px;overflow:hidden;margin-top:44px;}
+.layer{display:grid;grid-template-columns:68px 1fr;align-items:stretch;background:rgba(255,255,255,.02);transition:background .2s;}
+.layer:hover{background:rgba(255,255,255,.05);}
+.layer-num{display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.04);border-right:1px solid rgba(255,255,255,.06);}
+.layer-num span{font-family:var(--serif);font-size:26px;font-weight:700;color:var(--a2);opacity:.65;}
+.layer-body{padding:22px 26px;}
+.layer-lbl{font-size:9px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--a2);margin-bottom:5px;}
+.layer-title{font-family:var(--serif);font-size:19px;font-weight:600;color:#fff;margin-bottom:5px;letter-spacing:-.01em;}
+.layer-desc{font-size:13px;color:rgba(255,255,255,.55);line-height:1.65;font-weight:300;}
+.layer-price{display:inline-block;margin-top:8px;font-size:10px;font-weight:600;color:var(--a2);border:1px solid rgba(212,121,74,.28);padding:2px 10px;border-radius:20px;}
+
+/* ── OUTCOMES ── */
+.outcomes-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:44px;}
+.oc{background:var(--card);border:1px solid var(--rule);border-radius:4px;padding:22px;transition:border-color .2s,box-shadow .2s;}
+.oc:hover{border-color:var(--a);box-shadow:0 4px 18px rgba(184,92,42,.08);}
+.oc-icon{font-size:22px;margin-bottom:11px;display:block;}
+.oc h4{font-family:var(--serif);font-size:17px;font-weight:600;color:var(--ink);margin-bottom:6px;letter-spacing:-.01em;}
+.oc p{font-size:13px;color:var(--ink3);line-height:1.65;font-weight:300;}
+.oc-money{display:inline-block;margin-top:10px;font-size:10.5px;font-weight:700;color:var(--a);background:rgba(184,92,42,.07);border:1px solid rgba(184,92,42,.18);padding:3px 10px;border-radius:20px;}
+.outcome-bar{margin-top:24px;padding:20px 28px;background:var(--card2);border-left:3px solid var(--a);border-radius:0 4px 4px 0;}
+.outcome-bar p{font-family:var(--serif);font-size:18px;font-style:italic;color:var(--ink);line-height:1.6;}
+
+/* ── GUIDE PREVIEW ── */
+.guides-sec{background:var(--card2);}
+.guides-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:44px;}
+.gc{background:var(--card);border:1px solid var(--rule);border-radius:4px;overflow:hidden;transition:box-shadow .22s,transform .22s;}
+.gc:hover{box-shadow:0 8px 28px rgba(0,0,0,.09);transform:translateY(-2px);}
+.gc-head{padding:20px 20px 13px;border-bottom:1px solid var(--rule);}
+.gc-num{font-family:var(--serif);font-size:11px;color:var(--a2);font-style:italic;margin-bottom:4px;display:block;}
+.gc-name{font-family:var(--serif);font-size:16.5px;font-weight:600;color:var(--ink);line-height:1.25;letter-spacing:-.01em;margin-bottom:4px;}
+.gc-cat{font-size:9px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--a);}
+.gc-body{padding:13px 20px 17px;}
+.gc-sub{font-size:12.5px;color:var(--ink3);line-height:1.6;font-weight:300;margin-bottom:10px;}
+.pills{display:flex;flex-wrap:wrap;gap:5px;}
+.pill{font-size:10.5px;font-weight:500;padding:3px 9px;background:var(--card2);border:1px solid var(--rule);border-radius:20px;color:var(--ink2);}
+
+/* BUNDLE BAR */
+.bundle-row{margin-top:22px;padding:20px 24px;background:var(--ink);border-radius:4px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;}
+.br-left h3{font-family:var(--serif);font-size:18px;font-weight:600;color:#fff;margin-bottom:3px;}
+.br-left p{font-size:12px;color:rgba(255,255,255,.42);font-weight:300;}
+.br-right{text-align:right;flex-shrink:0;}
+.br-orig{font-size:11px;color:rgba(255,255,255,.28);text-decoration:line-through;}
+.br-price{font-family:var(--serif);font-size:25px;font-weight:700;color:#fff;}
+.br-badge{display:inline-block;background:var(--a);color:#fff;font-size:8px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:2px 8px;border-radius:2px;margin-top:3px;}
+
+/* ── PRICING ── */
+.pricing-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--rule);border:1px solid var(--rule);border-radius:4px;overflow:hidden;margin-top:44px;}
+.ptier{background:var(--card);padding:18px 10px;text-align:center;}
+.ptier-disc{font-family:var(--serif);font-size:21px;font-weight:700;color:var(--a);letter-spacing:-.01em;}
+.ptier-nm{font-size:9.5px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--ink3);margin-top:4px;}
+.ptier-best{display:inline-block;background:var(--a);color:#fff;font-size:7px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:2px 7px;border-radius:2px;margin-bottom:5px;}
+
+/* ── NOT ANOTHER COURSE ── */
+.nc-sec{background:var(--card2);}
+.nc-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--rule);border:1px solid var(--rule);border-radius:4px;overflow:hidden;margin-top:44px;}
+.nc-cell{background:var(--card);padding:28px 26px;}
+.nc-cell h4{font-family:var(--serif);font-size:17px;font-weight:600;color:var(--ink);margin-bottom:14px;letter-spacing:-.01em;}
+.nc-dark{background:var(--ink);}
+.nc-dark h4{color:#fff;}
+.nc-row{display:flex;align-items:flex-start;gap:10px;font-size:13px;line-height:1.55;padding:5px 0;}
+.nc-row .x{color:var(--ink3);flex-shrink:0;}
+.nc-row .ck{color:var(--a);flex-shrink:0;}
+.nc-row span{color:var(--ink2);}
+.nc-dark .nc-row span{color:rgba(255,255,255,.6);}
+.nc-foot{grid-column:1/-1;background:var(--bg);border-top:1px solid var(--rule);padding:26px 28px;}
+.nc-foot p{font-family:var(--serif);font-size:18px;font-style:italic;color:var(--ink);line-height:1.65;}
+
+/* ── PROBLEM ── */
+.prob-sec{background:var(--ink);}
+.prob-sec .sec-h h2{color:#fff;}
+.prob-sec .sec-h p{color:rgba(255,255,255,.48);}
+.prob-sec .label{color:rgba(255,255,255,.28);}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:1px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.07);border-radius:4px;overflow:hidden;margin-top:40px;}
+.ccell{background:rgba(255,255,255,.03);padding:20px 18px;}
+.cicon{font-size:18px;margin-bottom:9px;display:block;color:var(--a2);}
+.ccell strong{color:#fff;display:block;font-size:13.5px;margin-bottom:4px;font-weight:500;}
+.ccell p{color:rgba(255,255,255,.55);font-size:12.5px;font-weight:300;line-height:1.6;}
+.prob-punch{margin-top:40px;text-align:center;padding:26px 30px;border:1px solid rgba(255,255,255,.08);border-radius:4px;}
+.prob-punch p{font-family:var(--serif);font-size:clamp(16px,3vw,23px);color:rgba(255,255,255,.88);font-style:italic;line-height:1.55;}
+.prob-punch em{font-style:normal;color:var(--a2);}
+
+/* ── FAQ ── */
+.faq-list{margin-top:44px;}
+.faq-item{border-bottom:1px solid var(--rule);padding:22px 0;}
+.faq-item:first-child{border-top:1px solid var(--rule);}
+.faq-q{font-family:var(--serif);font-size:17.5px;font-weight:600;color:var(--ink);margin-bottom:7px;letter-spacing:-.01em;}
+.faq-a{font-size:13.5px;color:var(--ink3);line-height:1.7;font-weight:300;max-width:620px;}
+
+/* ── CTA ── */
+.cta-sec{background:var(--ink);text-align:center;}
+.cta-sec h2{font-family:var(--serif);font-size:clamp(26px,5vw,50px);font-weight:600;color:#fff;letter-spacing:-.02em;line-height:1.15;margin-bottom:16px;}
+.cta-sec h2 em{font-style:italic;color:var(--a2);}
+.cta-sec>div>p{font-size:15px;color:rgba(255,255,255,.45);max-width:460px;margin:0 auto 36px;font-weight:300;line-height:1.7;}
+.cta-acts{display:flex;flex-direction:column;align-items:center;gap:11px;}
+.cta-small{font-size:11px;color:rgba(255,255,255,.24);}
+
+/* ── FOOTER ── */
+footer{border-top:1px solid var(--rule);padding:26px 0;text-align:center;}
+footer p{font-size:11.5px;color:var(--ink3);}
+footer a{color:var(--a);text-decoration:none;}
+footer a:hover{text-decoration:underline;}
+
+/* ── RESPONSIVE ── */
+@media(max-width:680px){
+  .what-cols,.outcomes-grid,.nc-grid,.guides-grid{grid-template-columns:1fr;}
+  .nc-foot{grid-column:1;}
+  .pricing-grid{grid-template-columns:1fr 1fr;}
+  .hero-acts,.cta-acts{flex-direction:column;align-items:center;}
+  .bundle-row{flex-direction:column;gap:12px;}
+  .nav-links,.nav-tagline{display:none;}
+  .layer{grid-template-columns:48px 1fr;}
+}
+</style>
+</head>
+<body>
+
+<script>
+window.addEventListener("DOMContentLoaded",function(){
+  var obs=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add("show");obs.unobserve(e.target);}});
+  },{threshold:0.07,rootMargin:"0px 0px -40px 0px"});
+  document.querySelectorAll(".anim").forEach(function(el){obs.observe(el);});
+});
+</script>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <div style="display:flex;align-items:center;">
+      <a href="index.html" class="nav-logo">Structured.</a>
+      <span class="nav-tagline">AI Systems for Leverage &amp; Income</span>
+    </div>
+    <div class="nav-links">
+      <a href="index.html" class="nav-link nav-link--active">Overview</a>
+      <a href="store.html" class="nav-link">The Collection</a>
+    </div>
+    <a href="store.html" class="btn btn-primary" style="font-size:12px;padding:9px 20px;">View the System &rarr;</a>
+  </div>
+</nav>
+
+<!-- 1. HERO -->
+<section class="hero">
+  <div class="wrap">
+    <div class="eyebrow anim"><span class="label">AI Systems for Leverage &amp; Income</span></div>
+    <h1 class="anim" data-d="1">Build AI Systems That Work<br>For You &mdash; And <em>Pay You Back.</em></h1>
+    <p class="hero-sub anim" data-d="2">Learn how to design, automate, and monetize AI-powered systems &mdash; without coding overwhelm, guesswork, or recycled YouTube content.</p>
+    <div class="hero-acts anim" data-d="3">
+      <a href="store.html" class="btn btn-primary">View the System &rarr;</a>
+      <a href="#what" class="btn btn-ghost">See What&rsquo;s Inside</a>
+    </div>
+    <div class="hero-proof anim" data-d="4">
+      <div class="proof-item"><span>&#10003;</span> 5 practical PDF guides</div>
+      <div class="proof-item"><span>&#10003;</span> Instant delivery via Dodo Payments</div>
+      <div class="proof-item"><span>&#10003;</span> No fluff. No theory. No recycled content.</div>
+    </div>
+  </div>
+</section>
+
+<hr class="rule">
+
+<!-- 2. WHAT THIS IS -->
+<section id="what">
+  <div class="wrap">
+    <div class="sec-h anim">
+      <span class="label">What This Is</span>
+      <h2>Five guides. One complete system.</h2>
+    </div>
+    <div class="what-cols anim" data-d="1">
+      <div class="what-text">
+        <p>This is not a course platform. Not a membership. Not another productivity app.<br><br>It is a <strong>collection of five PDF guides</strong> built around one idea: most people who say they want to &ldquo;use AI better&rdquo; actually need to <strong>build a system first.</strong><br><br>These guides give you that system &mdash; layer by layer. Business operations, automation, prompt control, AI agents, and technical deployment. Each guide is standalone. Together they form a complete stack you can use to <strong>work less, earn more, and build things that run without you.</strong></p>
+      </div>
+      <div class="what-pills">
+        <div class="wpill"><div class="wpill-icon">⚙️</div><div><strong>Not motivation. Method.</strong><span>Every guide is a technical or operational framework &mdash; not a mindset lecture.</span></div></div>
+        <div class="wpill"><div class="wpill-icon">💰</div><div><strong>Tied to income, not just productivity.</strong><span>The skills in these guides translate directly into client work, automation services, and systems that generate revenue.</span></div></div>
+        <div class="wpill"><div class="wpill-icon">📥</div><div><strong>PDF. Yours forever.</strong><span>Instant delivery. No login, no subscription, no platform. You own it.</span></div></div>
+        <div class="wpill"><div class="wpill-icon">🔗</div><div><strong>Buy one or build the full stack.</strong><span>Each guide works alone. Together they cover the full operational picture.</span></div></div>
+      </div>
+    </div>
+    <div class="what-bar anim" data-d="2">
+      <p>Each guide solves a specific problem. Together they give you the full stack: <em>organised business, automated workflows, AI tools that actually work, and the prompting skill to control all of it.</em></p>
+    </div>
+  </div>
+</section>
+
+<hr class="rule">
+
+<!-- 3. THE STRUCTURED SYSTEM — 5 LAYERS -->
+<section class="system-sec">
+  <div class="wrap">
+    <div class="sec-h anim">
+      <span class="label">The Structured System</span>
+      <h2>Five layers. One complete operation.</h2>
+      <p>Instead of asking &ldquo;which PDF do I buy?&rdquo; &mdash; ask &ldquo;where am I in this system?&rdquo; That is where you start.</p>
+    </div>
+    <div class="layers anim" data-d="1">
+      <div class="layer">
+        <div class="layer-num"><span>01</span></div>
+        <div class="layer-body">
+          <div class="layer-lbl">Layer 1 &mdash; Foundations</div>
+          <div class="layer-title">The Business Automation Blueprint</div>
+          <div class="layer-desc">Understand how real businesses remove bottlenecks, eliminate chaos, and scale with systems &mdash; before touching a single AI tool. If your operations are messy, no automation will save you. Fix this first.</div>
+          <span class="layer-price">Business Systems &middot; $19.90</span>
+        </div>
+      </div>
+      <div class="layer">
+        <div class="layer-num"><span>02</span></div>
+        <div class="layer-body">
+          <div class="layer-lbl">Layer 2 &mdash; Control</div>
+          <div class="layer-title">Prompt Engineering Mastery</div>
+          <div class="layer-desc">Learn to control AI output with precision instead of guessing. The operator who knows how to prompt correctly gets 10x better results from the same tools everyone else is using. This is the skill that pays for itself immediately.</div>
+          <span class="layer-price">AI Mastery &middot; $10.99</span>
+        </div>
+      </div>
+      <div class="layer">
+        <div class="layer-num"><span>03</span></div>
+        <div class="layer-body">
+          <div class="layer-lbl">Layer 3 &mdash; Execution</div>
+          <div class="layer-title">Autoflow Academy</div>
+          <div class="layer-desc">Build real automations using n8n, Make, and Zapier &mdash; and turn them into income streams. This is where you go from learning to earning. Client acquisition, service packaging, recurring revenue. Build it once. Sell it repeatedly.</div>
+          <span class="layer-price">AI Automation Course &middot; $15.90</span>
+        </div>
+      </div>
+      <div class="layer">
+        <div class="layer-num"><span>04</span></div>
+        <div class="layer-body">
+          <div class="layer-lbl">Layer 4 &mdash; Scale</div>
+          <div class="layer-title">Build the Ultimate AI Agent</div>
+          <div class="layer-desc">Create autonomous systems that operate, learn, and improve over time without your constant input. This is the leap from doing tasks to building systems that do tasks for you &mdash; at scale, 24/7, on your own infrastructure.</div>
+          <span class="layer-price">Technical Blueprint &middot; $17.90</span>
+        </div>
+      </div>
+      <div class="layer">
+        <div class="layer-num"><span>05</span></div>
+        <div class="layer-body">
+          <div class="layer-lbl">Layer 5 &mdash; Technical Depth</div>
+          <div class="layer-title">OpenClaw Agent + Jarvis Setup</div>
+          <div class="layer-desc">Deploy advanced AI systems in real environments. Complete step-by-step installation and hosting for two powerful AI systems on your own machine. Free and paid hosting covered. Every command included. Works on any OS.</div>
+          <span class="layer-price">Technical Setup Guide &middot; $6.90</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4. OUTCOMES / MONEY ANGLE -->
+<section>
+  <div class="wrap">
+    <div class="sec-h anim">
+      <span class="label">What You Can Actually Do With This</span>
+      <h2>Not theory. Outcomes.</h2>
+      <p>People don&rsquo;t buy knowledge. They buy escape from being broke or stuck. Here is what becomes possible.</p>
+    </div>
+    <div class="outcomes-grid anim" data-d="1">
+      <div class="oc">
+        <span class="oc-icon">💼</span>
+        <h4>Sell Automation Services to Clients</h4>
+        <p>Build workflow automations using n8n, Make, or Zapier and sell them as a service. Businesses pay for time savings. You build the system once and charge for it repeatedly.</p>
+        <span class="oc-money">$300 &mdash; $2,000+ per client build</span>
+      </div>
+      <div class="oc">
+        <span class="oc-icon">🤖</span>
+        <h4>Deploy AI Agents That Work While You Sleep</h4>
+        <p>Build autonomous agents that handle research, content, data processing, or client tasks continuously &mdash; running on your own server at minimal cost after setup.</p>
+        <span class="oc-money">Replace $500+/mo of manual work</span>
+      </div>
+      <div class="oc">
+        <span class="oc-icon">⚡</span>
+        <h4>Launch AI-Powered Services Without Coding</h4>
+        <p>Use prompt engineering and automation tools to offer AI-powered services &mdash; writing, research, lead generation, data enrichment &mdash; to clients who cannot do it themselves.</p>
+        <span class="oc-money">Service-based income from day one</span>
+      </div>
+      <div class="oc">
+        <span class="oc-icon">🏗️</span>
+        <h4>Build Systems That Remove You From the Equation</h4>
+        <p>Structure your operations so your business runs without you making every decision. SOPs, delegation, automation, and AI working together so your time compounds instead of drains.</p>
+        <span class="oc-money">Work fewer hours. Output more.</span>
+      </div>
+    </div>
+    <div class="outcome-bar anim" data-d="2">
+      <p>The people who get the most from this are not beginners looking for inspiration. They are operators who are already working hard and want systems that multiply the effort they are already putting in.</p>
+    </div>
+  </div>
+</section>
+
+<hr class="rule">
+
+<!-- 5. PRODUCT PREVIEW -->
+<section class="guides-sec">
+  <div class="wrap">
+    <div class="sec-h anim">
+      <span class="label">The Collection</span>
+      <h2>Five guides. Buy one or build the stack.</h2>
+      <p>Each guide is sold individually. Bundle discount applies automatically when you add more than one.</p>
+    </div>
+    <div class="guides-grid anim" data-d="1">
+      <div class="gc">
+        <div class="gc-head"><span class="gc-num">Layer 01 &mdash; Foundations</span><div class="gc-name">The Business Automation Blueprint</div><div class="gc-cat">Business Systems &middot; $19.90</div></div>
+        <div class="gc-body"><p class="gc-sub">Eliminate friction, systemise operations, and scale without working more hours.</p><div class="pills"><span class="pill">Workflow design</span><span class="pill">SOPs & delegation</span><span class="pill">Execution systems</span><span class="pill">Scale structure</span></div></div>
+      </div>
+      <div class="gc">
+        <div class="gc-head"><span class="gc-num">Layer 02 &mdash; Control</span><div class="gc-name">Prompt Engineering Mastery</div><div class="gc-cat">AI Mastery Course &middot; $10.99</div></div>
+        <div class="gc-body"><p class="gc-sub">Bend AI to your will — write prompts that produce reliable, high-quality results every time.</p><div class="pills"><span class="pill">CRISP framework</span><span class="pill">Chain-of-thought</span><span class="pill">30 templates</span><span class="pill">Prompt debugging</span></div></div>
+      </div>
+      <div class="gc">
+        <div class="gc-head"><span class="gc-num">Layer 03 &mdash; Execution</span><div class="gc-name">Autoflow Academy</div><div class="gc-cat">AI Automation Course &middot; $15.90</div></div>
+        <div class="gc-body"><p class="gc-sub">Build, sell, and scale AI automation services — from zero to paying clients.</p><div class="pills"><span class="pill">n8n & Zapier</span><span class="pill">Client acquisition</span><span class="pill">Recurring revenue</span><span class="pill">Templates included</span></div></div>
+      </div>
+      <div class="gc">
+        <div class="gc-head"><span class="gc-num">Layer 04 &mdash; Scale</span><div class="gc-name">Build the Ultimate AI Agent</div><div class="gc-cat">Technical Blueprint &middot; $17.90</div></div>
+        <div class="gc-body"><p class="gc-sub">Production-grade autonomous AI agents with persistent memory, tool use, and continuous learning.</p><div class="pills"><span class="pill">Memory architecture</span><span class="pill">Tool use</span><span class="pill">Continuous learning</span><span class="pill">Full Python code</span></div></div>
+      </div>
+      <div class="gc">
+        <div class="gc-head"><span class="gc-num">Layer 05 &mdash; Technical Depth</span><div class="gc-name">OpenClaw Agent + Jarvis Setup</div><div class="gc-cat">Technical Setup Guide &middot; $6.90</div></div>
+        <div class="gc-body"><p class="gc-sub">Full setup and hosting guide for two powerful AI systems on your own machine.</p><div class="pills"><span class="pill">Local install</span><span class="pill">Free hosting</span><span class="pill">Voice interface</span><span class="pill">All OS</span></div></div>
+      </div>
+    </div>
+    <div class="bundle-row anim" data-d="2">
+      <div class="br-left"><h3>Get the Full System &mdash; All 5 Layers</h3><p>Every guide. One checkout. Instant delivery. 40% off.</p></div>
+      <div class="br-right"><div class="br-orig">$71.59</div><div class="br-price">$42.95</div><div class="br-badge">40% Off &middot; Best Value</div></div>
+    </div>
+    <div style="text-align:center;margin-top:26px;" class="anim" data-d="3">
+      <a href="store.html" class="btn btn-primary" style="font-size:14px;padding:14px 34px;">Choose Your Layers &rarr;</a>
+    </div>
+  </div>
+</section>
+
+<hr class="rule">
+
+<!-- 6. PRICING -->
+<section>
+  <div class="wrap">
+    <div class="sec-h anim">
+      <span class="label">Bundle Pricing</span>
+      <h2>The more layers you add, the more you save.</h2>
+      <p>Discount is applied automatically at checkout. No codes. No manual steps. Every combination has its own Dodo checkout link.</p>
+    </div>
+    <div class="pricing-grid anim" data-d="1">
+      <div class="ptier"><div class="ptier-disc">Full Price</div><div class="ptier-nm">1 Guide</div></div>
+      <div class="ptier"><div class="ptier-disc">20% Off</div><div class="ptier-nm">Any 2 Guides</div></div>
+      <div class="ptier"><div class="ptier-disc">30% Off</div><div class="ptier-nm">Any 3 Guides</div></div>
+      <div class="ptier"><div class="ptier-best">Best Value</div><div class="ptier-disc">40% Off</div><div class="ptier-nm">All 5 Guides</div></div>
+    </div>
+    <div style="text-align:center;margin-top:22px;" class="anim" data-d="2">
+      <a href="store.html" class="btn btn-primary">See All Prices &amp; Buy &rarr;</a>
+    </div>
+  </div>
+</section>
+
+<hr class="rule">
+
+<!-- 7. NOT ANOTHER COURSE -->
+<section class="nc-sec">
+  <div class="wrap">
+    <div class="sec-h anim">
+      <span class="label">Positioning</span>
+      <h2>This is not another AI course.</h2>
+      <p>There is a specific type of person this is built for. This section is here to filter serious buyers in &mdash; and everyone else out.</p>
+    </div>
+    <div class="nc-grid anim" data-d="1">
+      <div class="nc-cell nc-dark">
+        <h4>What this is not</h4>
+        <div class="nc-row"><span class="x">&#10005;</span><span>Motivational fluff or mindset content</span></div>
+        <div class="nc-row"><span class="x">&#10005;</span><span>Beginner-level &ldquo;what is AI&rdquo; explanations</span></div>
+        <div class="nc-row"><span class="x">&#10005;</span><span>Recycled YouTube content repackaged as a course</span></div>
+        <div class="nc-row"><span class="x">&#10005;</span><span>Vague frameworks with nothing concrete inside</span></div>
+        <div class="nc-row"><span class="x">&#10005;</span><span>A platform, subscription, or login wall</span></div>
+      </div>
+      <div class="nc-cell">
+        <h4>What this is</h4>
+        <div class="nc-row"><span class="ck">&#10003;</span><span>Operational guides you can apply the same day</span></div>
+        <div class="nc-row"><span class="ck">&#10003;</span><span>Real code, real commands, real tool configurations</span></div>
+        <div class="nc-row"><span class="ck">&#10003;</span><span>Built for people already working &mdash; not starting from zero</span></div>
+        <div class="nc-row"><span class="ck">&#10003;</span><span>PDF files you own permanently, not access that expires</span></div>
+        <div class="nc-row"><span class="ck">&#10003;</span><span>Tied to income outcomes, not just skill acquisition</span></div>
+      </div>
+      <div class="nc-foot">
+        <p>The right person for this is already busy. They are not looking for inspiration. They are looking for a system that makes their existing effort go further &mdash; and ideally, makes them money in the process.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="rule">
+
+<!-- 8. FAQ -->
+<section>
+  <div class="wrap">
+    <div class="sec-h anim"><span class="label">FAQ</span><h2>Common questions.</h2></div>
+    <div class="faq-list anim" data-d="1">
+      <div class="faq-item">
+        <div class="faq-q">Do I need technical experience?</div>
+        <div class="faq-a">Not for most of them. The Business Automation Blueprint and Autoflow Academy require no technical background. The OpenClaw + Jarvis guide and the AI Agent Blueprint include every command and every line of code &mdash; nothing is skipped. If you can copy and paste, you can follow them.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Can I actually make money with what is inside?</div>
+        <div class="faq-a">Yes &mdash; specifically with the Autoflow Academy (automation services to clients) and the AI Agent Blueprint (building and deploying autonomous systems). The Business Automation Blueprint and Prompt Engineering guide make you significantly more efficient, which translates directly to income when applied to client work or your own business operations.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Can I buy just one guide?</div>
+        <div class="faq-a">Yes. All five are sold individually. Prices range from $6.90 to $19.90. If you are not sure where to start, Prompt Engineering Mastery ($10.99) is the most broadly applicable &mdash; useful regardless of which other layers you add later.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">How does the bundle discount work?</div>
+        <div class="faq-a">It is built into the checkout. Each combination of guides has its own dedicated Dodo Payments link with the discount already applied. Any 2 guides = 20% off. Any 3 = 30% off. All 5 = 40% off ($42.95 instead of $71.59). No codes needed. Select your guides in the store and the right checkout opens automatically.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">How do I receive the guides after purchase?</div>
+        <div class="faq-a">Instantly, via email, through Dodo Payments. PDF format. Works on any device. You own the files permanently &mdash; no login, no subscription, no expiry date.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="rule">
+
+<!-- 9. FINAL CTA -->
+<section class="cta-sec">
+  <div class="wrap">
+    <div class="anim">
+      <span class="label" style="color:rgba(255,255,255,.26);display:block;text-align:center;margin-bottom:16px;">Start Building</span>
+      <h2>Stop buying knowledge.<br>Start building <em>leverage.</em></h2>
+      <p>Pick the layer that matters most to you right now, or get the full system at 40% off. Either way, you leave with something you can use today.</p>
+      <div class="cta-acts">
+        <a href="store.html" class="btn btn-primary" style="font-size:14px;padding:15px 38px;">View the System &rarr;</a>
+        <span class="cta-small">Instant PDF delivery &middot; Dodo Payments &middot; No subscription</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p>&copy; 2025 Structured. &middot; AI Systems for Leverage &amp; Income &middot; <a href="store.html">The Collection</a> &middot; Instant PDF delivery via Dodo Payments</p>
+  </div>
+</footer>
+
+</body>
+</html>
